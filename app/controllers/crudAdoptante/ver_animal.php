@@ -1,14 +1,14 @@
 <?php
-require_once __DIR__ . '../../../config/checkSessionUsuario.php';
-require_once __DIR__ . '../../../config/conexion.php';
-require_once __DIR__ . '../../../views/header.php';
+require_once __DIR__ . '/../../config/helpers.php';
+require_once __DIR__ . '/../../config/checkSessionUsuario.php';
+require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/../../views/header.php';
 
 // Obtener ID del animal desde la URL
 $id_animal = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
 if ($id_animal <= 0) {
-    header("Location: ../../views/dashboardAdoptante.php");
-    exit();
+    redirect('/dashboard-adoptante');
 }
 
 // Consulta para obtener información del animal
@@ -19,8 +19,7 @@ $query = "SELECT a.*, r.nombre_raza
 $animal = $conexion->query($query)->fetch_assoc();
 
 if (!$animal) {
-    header("Location: ../../views/dashboardAdoptante.php");
-    exit();
+    redirect('/dashboard-adoptante');
 }
 
 // Consulta para obtener fotos del animal
@@ -169,4 +168,4 @@ if (isset($_SESSION['id_usuario'])) {
     </div>
 </div>
 
-<?php require_once __DIR__ . '../../../views/footer.php'; ?>
+<?php require_once __DIR__ . '/../../views/footer.php'; ?>

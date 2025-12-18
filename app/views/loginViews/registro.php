@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '../../../config/conexion.php';
+require_once __DIR__ . '/../../config/helpers.php';
+require_once __DIR__ . '/../../config/conexion.php';
 $errores = [];
 $exito = false;
 
@@ -135,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Incluye menu.php después de cualquier posible redirección
-require_once __DIR__ . '../../menu.php';
+require_once __DIR__ . '/../menu.php';
 ?>
 <!DOCTYPE html>
 <html lang="es">

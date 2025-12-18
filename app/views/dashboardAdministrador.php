@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '../../config/conexion.php';
-require_once __DIR__ . '../../config/checkSessionUsuario.php';
+require_once __DIR__ . '/../config/conexion.php';
+require_once __DIR__ . '/../config/checkSessionUsuario.php';
 require_once __DIR__ . '/headerA.php';
 // Consultas para estadísticas principales
 $total_animales = $conexion->query("SELECT COUNT(*) FROM animales WHERE activo = 1")->fetch_row()[0];
@@ -63,31 +63,31 @@ $solicitudes_recientes = $conexion->query("
                     </div>
 
                     <h6 class="sidebar-title mb-3">MENÚ PRINCIPAL</h6>
-                    <a href="#" class="sidebar-link active">
+                    <a href="<?php echo url('/dashboard-administrador'); ?>" class="sidebar-link active">
                         <i class="fas fa-tachometer-alt"></i> Dashboard
                     </a>
-                    <a href="viewAdministrador/animales.php" class="sidebar-link">
+                    <a href="<?php echo url('/admin/animales'); ?>" class="sidebar-link">
                         <i class="fas fa-paw"></i> Animales
                     </a>
-                    <a href="viewAdministrador/adopciones.php" class="sidebar-link">
+                    <a href="<?php echo url('/admin/adopciones'); ?>" class="sidebar-link">
                         <i class="fas fa-home"></i> Adopciones
                     </a>
-                    <a href="viewAdministrador/solicitudes.php" class="sidebar-link">
+                    <a href="<?php echo url('/admin/solicitudes'); ?>" class="sidebar-link">
                         <i class="fas fa-clipboard-list"></i> Solicitudes
                     </a>
-                    <a href="viewAdministrador/usuarios.php" class="sidebar-link">
+                    <a href="<?php echo url('/admin/usuarios'); ?>" class="sidebar-link">
                         <i class="fas fa-users"></i> Usuarios
                     </a>
-                    <a href="viewAdministrador/reportes.php" class="sidebar-link">
+                    <a href="<?php echo url('/admin/reportes'); ?>" class="sidebar-link">
                         <i class="fas fa-chart-bar"></i> Reportes
                     </a>
 
                     <h6 class="sidebar-title mt-4 mb-3 text-black">CONFIGURACIÓN</h6>
 
-                    <a href="viewAdministrador/configuracion.php" class="sidebar-link">
+                    <a href="<?php echo url('/admin/configuracion'); ?>" class="sidebar-link">
                         <i class="fas fa-cog"></i> Configuración
                     </a>
-                    <a href="../controllers/loginControllers/logout.php " class="sidebar-link">
+                    <a href="<?php echo url('/logout'); ?>" class="sidebar-link">
                         <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
                     </a>
                 </div>
@@ -252,7 +252,7 @@ $solicitudes_recientes = $conexion->query("
                         <div class="card-admin mb-4">
                             <div class="card-header d-flex justify-content-between align-items-center">
                                 <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i> Últimos Ingresos</h5>
-                                <a href="viewAdministrador/animales.php" class="btn btn-sm btn-primary">Ver todos</a>
+                                <a href="<?php echo url('/admin/animales'); ?>" class="btn btn-sm btn-primary">Ver todos</a>
                             </div>
                             <div class="card-body">
                                 <div class="list-group">
@@ -308,13 +308,13 @@ $solicitudes_recientes = $conexion->query("
                             </div>
                             <div class="card-body">
                                 <div class="d-grid gap-2">
-                                    <a href="../controllers/crudAdministrador/nuevo_animal.php" class="btn btn-primary">
+                                    <a href="<?php echo url('/admin/nuevo-animal'); ?>" class="btn btn-primary">
                                         <i class="fas fa-plus me-2"></i> Registrar Animal
                                     </a>
-                                    <a href="../controllers/crudAdministrador/crearUsuario.php" class="btn btn-outline-primary">
+                                    <a href="<?php echo url('/admin/crear-usuario'); ?>" class="btn btn-outline-primary">
                                         <i class="fas fa-user-plus me-2"></i> Crear Usuario
                                     </a>
-                                    <a href="../controllers/crudAdministrador/generarReporte.php" class="btn btn-outline-success">
+                                    <a href="<?php echo url('/admin/generar-reporte'); ?>" class="btn btn-outline-success">
                                         <i class="fas fa-file-excel me-2"></i> Generar Reporte
                                     </a>
                                 </div>

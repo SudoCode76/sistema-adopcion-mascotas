@@ -1,10 +1,10 @@
 <?php
-require_once __DIR__ . '../../../config/conexion.php';
-require_once __DIR__ . '../../../config/checkSessionUsuario.php';
-require_once __DIR__ . '../../../views/headerA.php';
+require_once __DIR__ . '/../../config/helpers.php';
+require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/../../config/checkSessionUsuario.php';
+require_once __DIR__ . '/../../views/headerA.php';
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
-    header("Location: animales.php");
-    exit();
+    redirect('/admin/animales');
 }
 
 $id_animal = (int)$_GET['id'];
@@ -20,8 +20,7 @@ $animal = $conexion->query("
 ")->fetch_assoc();
 
 if (!$animal) {
-    header("Location: animales.php");
-    exit();
+    redirect('/admin/animales');
 }
 
 // Obtener fotos del animal
@@ -186,7 +185,7 @@ $seguimientos = $conexion->query("
             <h2 class="mb-0">
                 <i class="fas fa-paw me-2"></i> Detalles del Animal
             </h2>
-            <a href="../../views/viewAdministrador/animales.php" class="btn btn-outline-secondary">
+            <a href="<?php echo url('/admin/animales'); ?>" class="btn btn-outline-secondary">
                 <i class="fas fa-arrow-left me-2"></i> Volver
             </a>
         </div>
@@ -206,7 +205,7 @@ $seguimientos = $conexion->query("
                                 </span>
                             </h3>
                             <div>
-                                <a href="editarAnimal.php?id=<?= $id_animal ?>" class="btn btn-sm btn-primary">
+                                <a href="<?php echo url('/admin/editar-animal?id=' . $id_animal); ?>" class="btn btn-sm btn-primary">
                                     <i class="fas fa-edit me-2"></i> Editar
                                 </a>
                             </div>

@@ -1,0 +1,21 @@
+RewriteEngine On
+
+RewriteBase /patitas/
+
+# Permitir acceso directo a archivos PHP en la raíz
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^[^/]+\.php$ - [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+RewriteCond %{REQUEST_URI} !\.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot|pdf|zip|html)$ [NC]
+
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+Options -Indexes
+
+<FilesMatch "\.(env|sql|log|ini|bak)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

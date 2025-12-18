@@ -615,7 +615,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['enviar_solicitud'])) 
                                 </button>
                             <?php else: ?>
                                 <form action="../../views/loginViews/loginUsuario.php" method="get" style="display:inline;">
-                                    <input type="hidden" name="redirect" value="../../controllers/crudAdoptante/detalle_animal.php?id=<?= $animal['id_animal'] ?>">
+                                    <input type="hidden" name="redirect" value="<?php echo url('/adoptante/detalle-animal?id=' . $animal['id_animal']); ?>">
                                     <button type="submit" class="btn btn-adoptar">
                                         <i class="fas fa-heart me-2"></i> Inicia sesión para adoptar
                                     </button>

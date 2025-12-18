@@ -1,4 +1,7 @@
 <?php
+// Incluir helpers para usar funciones de enrutamiento
+require_once __DIR__ . '/../config/helpers.php';
+
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
@@ -196,7 +199,7 @@ if (session_status() == PHP_SESSION_NONE) {
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-danger" href="/Patitas/app/controllers/loginControllers/logout.php">
+                        <a class="nav-link text-danger" href="<?php echo url('/logout'); ?>">
                             <i class="fas fa-sign-out-alt me-1"></i> Cerrar Sesión
                         </a>
                     </li>

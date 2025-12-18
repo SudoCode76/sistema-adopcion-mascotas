@@ -147,4 +147,4 @@ $solicitud = $conexion->query($query_solicitud)->fetch_assoc();
     </div>
 </div>
 
-<?php require_once __DIR__ . '../../../views/footer.php'; ?>
+<?php require_once __DIR__ . '/../../views/footer.php'; ?>

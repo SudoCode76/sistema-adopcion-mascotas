@@ -1,13 +1,13 @@
 <?php
-require_once __DIR__ . '../../../config/checkSessionUsuario.php';
-require_once __DIR__ . '../../../config/conexion.php';
+require_once __DIR__ . '/../../config/helpers.php';
+require_once __DIR__ . '/../../config/checkSessionUsuario.php';
+require_once __DIR__ . '/../../config/conexion.php';
 
 // Verificar si se proporcionó un ID de animal válido
 $id_animal = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
 if ($id_animal <= 0) {
-    header("Location: ../../views/dashboardAdoptante.php");
-    exit();
+    redirect('/dashboard-adoptante');
 }
 
 // Verificar que el animal existe y está disponible
@@ -15,8 +15,7 @@ $query = "SELECT nombre, estado FROM animales WHERE id_animal = $id_animal AND a
 $animal = $conexion->query($query)->fetch_assoc();
 
 if (!$animal || $animal['estado'] != 'Disponible') {
-    header("Location: ../../views/dashboardAdoptante.php");
-    exit();
+    redirect('/dashboard-adoptante');
 }
 
 // Obtener información del adoptante
@@ -59,8 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $conexion->query("UPDATE animales SET estado = 'En adopción' WHERE id_animal = $id_animal");
 
         // Redirigir a confirmación
-        header("Location: confirmacion_adopcion.php?id=$id_animal");
-        exit();
+        redirect("/adoptante/confirmacion-adopcion?id=$id_animal");
     } else {
         // Mostrar el error de MySQL para depuración
         $error = "Ocurrió un error al enviar la solicitud. Por favor intenta nuevamente.<br><small>" . $conexion->error . "</small>";
@@ -68,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Incluir header después de toda la lógica de redirección
-require_once __DIR__ . '../../../views/header.php';
+require_once __DIR__ . '/../../views/header.php';
 ?>
 
 <div class="container py-5">
@@ -252,4 +250,4 @@ require_once __DIR__ . '../../../views/header.php';
     })();
 </script>
 
-<?php require_once __DIR__ . '../../../views/footer.php'; ?>
+<?php require_once __DIR__ . '/../../views/footer.php'; ?>

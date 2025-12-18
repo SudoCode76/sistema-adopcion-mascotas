@@ -1,7 +1,8 @@
 <?php
-require_once __DIR__ . '../../../config/conexion.php';
-require_once __DIR__ . '../../../config/checkSessionUsuario.php';
-require_once __DIR__ . '../../../views/headerA.php';
+require_once __DIR__ . '/../../config/helpers.php';
+require_once __DIR__ . '/../../config/conexion.php';
+require_once __DIR__ . '/../../config/checkSessionUsuario.php';
+require_once __DIR__ . '/../headerA.php';
 
 // Procesar acciones
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

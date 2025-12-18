@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../config/helpers.php';
 require_once __DIR__ . '/loginController.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -17,17 +18,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             // Redirección según rol
             if ($user['rol'] === 'administrador') {
-                header("Location: ../../views/dashboardAdministrador.php");
+                redirect('/dashboard-administrador');
             } else {
-                header("Location: ../../views/dashboardAdoptante.php");
+                redirect('/dashboard-adoptante');
             }
-            exit();
         } else {
-            header("Location: ../../views/loginViews/loginUsuario.php?error=credenciales");
-            exit();
+            redirect('/login?error=credenciales');
         }
     } else {
-        header("Location: ../../views/loginViews/loginUsuario.php?error=datos_vacios");
-        exit();
+        redirect('/login?error=datos_vacios');
     }
 }

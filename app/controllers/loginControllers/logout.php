@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../config/helpers.php';
+
 // Inicia la sesión si no está ya iniciada
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
@@ -20,5 +22,4 @@ if (ini_get("session.use_cookies")) {
 session_destroy();
 
 // Redirigir al usuario a la página de inicio de sesión
-header("Location: http://localhost/PATITAS/app/views/loginViews/loginUsuario.php");
-exit();
+redirect('/login');

@@ -1,6 +1,7 @@
 <?php
-require_once __DIR__ . '../../../config/checkSessionUsuario.php';
-require_once __DIR__ . '../../../config/conexion.php';
+require_once __DIR__ . '/../../config/helpers.php';
+require_once __DIR__ . '/../../config/checkSessionUsuario.php';
+require_once __DIR__ . '/../../config/conexion.php';
 
 // Obtener información del adoptante
 $id_usuario = $_SESSION['id_usuario'];
@@ -107,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
-    <?php require_once __DIR__ . '../../../views/header.php'; ?>
+    <?php require_once __DIR__ . '/../../views/header.php'; ?>
 
     <div class="container py-5">
         <div class="row justify-content-center">

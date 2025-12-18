@@ -1,6 +1,7 @@
 <?php
-require_once __DIR__ . '../../../config/checkSessionUsuario.php';
-require_once __DIR__ . '../../../config/conexion.php';
+require_once __DIR__ . '/../../config/helpers.php';
+require_once __DIR__ . '/../../config/checkSessionUsuario.php';
+require_once __DIR__ . '/../../config/conexion.php';
 require_once __DIR__ . '../../../views/header.php';
 
 $id_usuario = $_SESSION['id_usuario'];
@@ -101,4 +102,4 @@ $animales = $conexion->query($query)->fetch_all(MYSQLI_ASSOC);
     </div>
 </div>
 
-<?php require_once __DIR__ . '../../../views/footer.php'; ?>
+<?php require_once __DIR__ . '/../../views/footer.php'; ?>

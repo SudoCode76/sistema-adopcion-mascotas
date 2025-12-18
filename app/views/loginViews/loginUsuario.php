@@ -1,3 +1,7 @@
+<?php
+// Incluir helpers para poder usar las funciones url() y redirect()
+require_once __DIR__ . '/../../config/helpers.php';
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -154,7 +158,7 @@
         <p class="text-center text-gray-600 mb-6">Ingresa a tu cuenta para continuar</p>
 
         <!-- Formulario de login -->
-        <form action="../../controllers/loginControllers/loginAction.php" method="post" class="space-y-4">
+        <form action="<?php echo url('/login/action'); ?>" method="post" class="space-y-4">
             <!-- Campo de email -->
             <div class="form-control">
                 <label class="input input-bordered flex items-center gap-2 input-field">
@@ -189,7 +193,7 @@
             <!-- Enlace de registro -->
             <div class="text-center mt-4">
                 ¿No tienes cuenta?
-                <a href="registro.php" class="text-blue-700 font-semibold hover:underline">Regístrate</a>
+                <a href="<?php echo url('/registro'); ?>" class="text-blue-700 font-semibold hover:underline">Regístrate</a>
             </div>
 
             <!-- Mensaje de error -->

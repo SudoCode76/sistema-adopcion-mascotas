@@ -1,3 +1,7 @@
+<?php
+// Incluir helpers para usar la función url()
+require_once __DIR__ . '/../config/helpers.php';
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -489,7 +493,7 @@
 
             <ul class="nav-menu">
                 <li class="nav-item">
-                    <a href="http://localhost/PATITAS/app/views/inicio.php" class="nav-link active">Inicio</a>
+                    <a href="<?php echo url('/inicio'); ?>" class="nav-link active">Inicio</a>
                 </li>
 
                 <li class="nav-item">
@@ -506,7 +510,7 @@
 
                 <?php if (isset($_SESSION['id_usuario'])): ?>
                     <li class="nav-item">
-                        <a href="seguimientos.php" class="nav-link">
+                        <a href="<?php echo url('/seguimientos'); ?>" class="nav-link">
                             Seguimientos
                             <span class="notification-badge">3</span>
                         </a>
@@ -525,17 +529,17 @@
                             <i class="fas fa-chevron-down ms-1"></i>
 
                             <ul class="dropdown-menu">
-                                <li><a href="mi_perfil.php" class="dropdown-item"><i class="fas fa-user me-2"></i> Mi Perfil</a></li>
-                                <li><a href="configuracion.php" class="dropdown-item"><i class="fas fa-cog me-2"></i> Configuración</a></li>
-                                <li><a href="mis_mascotas.php" class="dropdown-item"><i class="fas fa-paw me-2"></i> Mis Mascotas</a></li>
+                                <li><a href="<?php echo url('/adoptante/mi-perfil'); ?>" class="dropdown-item"><i class="fas fa-user me-2"></i> Mi Perfil</a></li>
+                                <li><a href="<?php echo url('/adoptante/configuracion'); ?>" class="dropdown-item"><i class="fas fa-cog me-2"></i> Configuración</a></li>
+                                <li><a href="<?php echo url('/adoptante/mis-animales'); ?>" class="dropdown-item"><i class="fas fa-paw me-2"></i> Mis Mascotas</a></li>
                                 <li class="dropdown-divider"></li>
-                                <li><a href="logout.php" class="dropdown-item"><i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión</a></li>
+                                <li><a href="<?php echo url('/logout'); ?>" class="dropdown-item"><i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión</a></li>
                             </ul>
                         </div>
                     </li>
                 <?php else: ?>
                     <li class="nav-item">
-                        <a href="loginViews/loginUsuario.php" class="btn-login">Iniciar Sesión</a>
+                        <a href="<?php echo url('/login'); ?>" class="btn-login">Iniciar Sesión</a>
                     </li>
                 <?php endif; ?>
             </ul>
@@ -564,7 +568,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <a href="mascotas_disponibles.php" class="btn btn-primary me-2"><i class="fas fa-paw me-1"></i> Ver Mascotas</a>
+                    <a href="<?php echo url('/inicio'); ?>" class="btn btn-primary me-2"><i class="fas fa-paw me-1"></i> Ver Mascotas</a>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                 </div>
             </div>
@@ -592,7 +596,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <a href="blog.php" class="btn btn-primary me-2"><i class="fas fa-book-open me-1"></i> Visitar Blog</a>
+                    <a href="<?php echo url('/inicio'); ?>" class="btn btn-primary me-2"><i class="fas fa-book-open me-1"></i> Visitar Blog</a>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                 </div>
             </div>
@@ -620,7 +624,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <a href="donar.php" class="btn btn-success me-2"><i class="fas fa-donate me-1"></i> Donar Ahora</a>
+                    <a href="<?php echo url('/inicio'); ?>" class="btn btn-success me-2"><i class="fas fa-donate me-1"></i> Donar Ahora</a>
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
                 </div>
             </div>
@@ -727,3 +731,4 @@
 </body>
 
 </html>
+

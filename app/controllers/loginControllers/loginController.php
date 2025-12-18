@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '../../../models/loginModels/loginModelUsuario.php';
+require_once __DIR__ . '/../../models/loginModels/loginModelUsuario.php';
 
 class LoginController
 {

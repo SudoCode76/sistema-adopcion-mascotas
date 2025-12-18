@@ -1,4 +1,7 @@
 <?php
+// Incluir helpers para usar funciones de enrutamiento
+require_once __DIR__ . '/../config/helpers.php';
+
 // Verificar si la sesión está activa
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
@@ -204,11 +207,7 @@ if (session_status() == PHP_SESSION_NONE) {
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li>
-                                <a class="dropdown-item text-danger" href="<?=
-                                                                            (isset($_SERVER['REQUEST_SCHEME']) ? $_SERVER['REQUEST_SCHEME'] : 'http')
-                                                                                . '://' . $_SERVER['HTTP_HOST']
-                                                                                . '/Patitas/app/controllers/loginControllers/logout.php';
-                                                                            ?>">
+                                <a class="dropdown-item text-danger" href="<?php echo url('/logout'); ?>">
                                     <i class="fas fa-sign-out-alt me-2"></i> Cerrar sesión
                                 </a>
                             </li>

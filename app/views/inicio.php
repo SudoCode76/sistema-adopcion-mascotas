@@ -538,7 +538,7 @@ $destacados = $conexion->query("
                                     </div>
                                 </div>
                                 <p class="card-text"><?= substr(htmlspecialchars($animal['descripcion']), 0, 100) ?>...</p>
-                                <a href="../controllers/crudAdoptante/detalle_animal.php?id=<?= $animal['id_animal'] ?>" class="btn btn-ver-detalle">
+                                <a href="<?php echo url('/adoptante/detalle-animal?id=' . $animal['id_animal']); ?>" class="btn btn-ver-detalle">
                                     <i class="fas fa-eye me-2"></i> Ver detalles
                                 </a>
                             </div>

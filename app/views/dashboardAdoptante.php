@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '../../config/conexion.php';
-require_once __DIR__ . '../../config/checkSessionUsuario.php'; // Verifica sesión de adoptante
+require_once __DIR__ . '/../config/conexion.php';
+require_once __DIR__ . '/../config/checkSessionUsuario.php'; // Verifica sesión de adoptante
 require_once __DIR__ . '/header.php';
 
 // Obtener filtros de búsqueda
@@ -296,13 +296,13 @@ $razas = $conexion->query("SELECT id_raza, nombre_raza FROM razas")->fetch_all(M
                     <small class="text-muted">Adoptante</small>
                 </div>
                 <div class="sidebar-menu w-100">
-                    <a href="../controllers/crudAdoptante/mis_animales.php" class="sidebar-link active w-100 py-2 px-3 rounded-pill mb-2" style="color:#4B7BEC; font-weight:600; background:rgba(75,123,236,0.08);">
+                    <a href="<?php echo url('/adoptante/mis-animales'); ?>" class="sidebar-link active w-100 py-2 px-3 rounded-pill mb-2" style="color:#4B7BEC; font-weight:600; background:rgba(75,123,236,0.08);">
                         <i class="fas fa-paw me-2"></i> Animales Disponibles
                     </a>
-                    <a href="../controllers/crudAdoptante/mis_solicitudes.php" class="sidebar-link w-100 py-2 px-3 rounded-pill mb-2" style="color:#4B7BEC; font-weight:600;">
+                    <a href="<?php echo url('/adoptante/mis-solicitudes'); ?>" class="sidebar-link w-100 py-2 px-3 rounded-pill mb-2" style="color:#4B7BEC; font-weight:600;">
                         <i class="fas fa-clipboard-list me-2"></i> Mis Solicitudes
                     </a>
-                    <a href="../controllers/loginControllers/logout.php" class="sidebar-link w-100 py-2 px-3 rounded-pill mb-2" style="color:#FF6B8B; font-weight:600;">
+                    <a href="<?php echo url('/logout'); ?>" class="sidebar-link w-100 py-2 px-3 rounded-pill mb-2" style="color:#FF6B8B; font-weight:600;">
                         <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
                     </a>
                 </div>
@@ -320,9 +320,9 @@ $razas = $conexion->query("SELECT id_raza, nombre_raza FROM razas")->fetch_all(M
                     </button>
                 </div>
                 <div class="collapse mt-2" id="sidebarMobile">
-                    <a href="../controllers/crudAdoptante/mis_animales.php" class="d-block py-2 px-2 text-primary fw-semibold"><i class="fas fa-paw me-2"></i> Animales Disponibles</a>
-                    <a href="../controllers/crudAdoptante/mis_solicitudes.php" class="d-block py-2 px-2 text-primary fw-semibold"><i class="fas fa-clipboard-list me-2"></i> Mis Solicitudes</a>
-                    <a href="../controllers/loginControllers/logout.php" class="d-block py-2 px-2 text-danger fw-semibold"><i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión</a>
+                    <a href="<?php echo url('/adoptante/mis-animales'); ?>" class="d-block py-2 px-2 text-primary fw-semibold"><i class="fas fa-paw me-2"></i> Animales Disponibles</a>
+                    <a href="<?php echo url('/adoptante/mis-solicitudes'); ?>" class="d-block py-2 px-2 text-primary fw-semibold"><i class="fas fa-clipboard-list me-2"></i> Mis Solicitudes</a>
+                    <a href="<?php echo url('/logout'); ?>" class="d-block py-2 px-2 text-danger fw-semibold"><i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión</a>
                 </div>
             </nav>
             <!-- Main Content -->
@@ -435,10 +435,10 @@ $razas = $conexion->query("SELECT id_raza, nombre_raza FROM razas")->fetch_all(M
                                         <div class="d-flex justify-content-between align-items-center">
                                             <span class="badge-status badge-available">Disponible</span>
                                             <div>
-                                                <a href="../controllers/crudAdoptante/ver_animal.php?id=<?= $animal['id_animal'] ?>" class="btn btn-sm btn-outline-primary me-1">
+                                                <a href="<?php echo url('/adoptante/ver-animal?id=' . $animal['id_animal']); ?>" class="btn btn-sm btn-outline-primary me-1">
                                                     <i class="fas fa-eye"></i> Ver
                                                 </a>
-                                                <a href="../controllers/crudAdoptante/solicitar_adopcion.php?id=<?= $animal['id_animal'] ?>" class="btn btn-sm btn-adopt">
+                                                <a href="<?php echo url('/adoptante/solicitar-adopcion?id=' . $animal['id_animal']); ?>" class="btn btn-sm btn-adopt">
                                                     <i class="fas fa-heart"></i> Adoptar
                                                 </a>
                                             </div>

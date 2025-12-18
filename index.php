@@ -1,5 +1,5 @@
 <?php
 
-header("Location: app/views/inicio.php");
-exit();
+// Cambia la redirección para usar el router
+require_once __DIR__ . '/router.php';
 ?>
